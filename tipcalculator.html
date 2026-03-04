@@ -1,0 +1,98 @@
+<html>
+<!--- creating a calculator --->
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<title> Calculator</title>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="functions.js" type="text/javascript"></script>
+<link rel="stylesheet" href="styles.css">
+
+
+
+<script>
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TBMNWZTS');
+
+
+
+$(document).ready(function(){
+
+});
+
+
+//when button is pressed call this function
+function calculateTotal(){
+
+
+
+var total;
+//get what is in Bill Amount fieldset
+var billAmount = parseFloat(document.getElementById('billAmount').value);
+var tipPercentage = parseFloat(document.getElementById('tipPercentage').value);
+
+
+if(isNaN(billAmount)){
+
+document.getElementById("inCorrectValueBill").innerHTML = 'Nice try, but only numbers are allowed!' ;
+document.getElementById("totalValue").innerHTML = '' ;
+
+
+} else if (isNaN(tipPercentage)) {
+
+document.getElementById("inCorrectValueTip").innerHTML = 'Nice try, but only numbers are allowed!' ;
+document.getElementById("inCorrectValueBill").innerHTML = '' ;
+document.getElementById("totalValue").innerHTML = '' ;
+
+
+} else if ( isNaN(tipPercentage) && isNaN(billAmount)){
+
+document.getElementById("inCorrectValueBill").innerHTML = 'Nice try, but only numbers are allowed!' ;
+document.getElementById("inCorrectValueTip").innerHTML = 'Nice try, but only numbers are allowed!' ;
+document.getElementById("totalValue").innerHTML = '' ;
+
+
+} else {
+
+//clear warning fieldset
+document.getElementById("inCorrectValueBill").innerHTML = '' ;
+document.getElementById("inCorrectValueTip").innerHTML = '' ;
+
+total = workoutTotalAmtWithTip(tipPercentage, billAmount);
+document.getElementById("totalValue").innerHTML = total.toFixed(2) ;
+
+}
+
+}
+
+//Nice try, but only numbers are allowed in this field!
+
+</script>
+
+
+</head>
+
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TBMNWZTS"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+
+<div class='container-properties'>
+	<div id='title'><h1> Tip Calculator - Please break it - Practice project</h1></div>
+	<div>Enter the bill amount</div>
+	<div>Bill amount:</div>
+	<span class='incorrectValue' id="inCorrectValueBill"></span>
+	<div><input id="billAmount" /></input></div>
+	<div>Tip Percentage:</div>
+	<span class='incorrectValue' id="inCorrectValueTip"></span> 
+	<div><input id="tipPercentage" /></input></div>
+	<div><button type="submit" onClick="calculateTotal()"/>Calculate</button></div>
+	<div>Total: £<span id="totalValue"></span></div>
+</div>
+</body>
+</html>
